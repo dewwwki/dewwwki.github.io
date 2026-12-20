@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16"><meta name="description" content="Videos, streams, experiments and creative projects.">
+  <title>Creative Universe — Personal Portfolio</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"><script src="site-config.js" defer></script><script src="app.js" defer></script>
+</head>
+<body data-page="creative">
+  <div class="ambient ambient-blue" aria-hidden="true"></div><div class="ambient ambient-violet" aria-hidden="true"></div><div class="ambient ambient-cyan" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
+  <header class="site-header shell">
+    <a class="wordmark" href="index.html" aria-label="Home"><span class="wordmark-symbol"><span></span><span></span></span><span class="wordmark-name" data-identity="shortName">YOUR NAME</span></a>
+    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link is-active" href="creative.html">Creative</a><a class="nav-link" href="engineering.html">Engineering</a></nav>
+    <a class="header-cta" href="index.html#portals"><span aria-hidden="true">↖</span> Home</a>
+  </header>
+  <main>
+    <section class="page-hero shell">
+      <div class="page-hero-copy reveal"><p class="eyebrow"><span class="eyebrow-dot violet-dot"></span> 01 / THE PLAYGROUND</p><h1>A little less<br><span class="gradient-text-violet">serious.</span></h1><p class="page-lede">Videos, games, ideas and experiments. The creative side is where I get to play, try things, and share the process.</p><div class="page-hero-meta"><span class="meta-pulse"></span> THE CREATIVE UNIVERSE OF <strong data-identity="name">YOUR NAME</strong></div></div>
+      <div class="creative-hero-art reveal" aria-hidden="true"><div class="creative-hero-halo"></div><div class="creative-hero-glass"><span class="hero-glass-shine"></span><span class="hero-glass-star">✳</span></div><div class="floating-label label-one">MAKE / PLAY / REPEAT</div><div class="floating-label label-two">CREATIVE LOG — 001</div></div>
+    </section>
+
+    <section class="social-section shell reveal">
+      <div class="section-heading compact-heading"><div><p class="eyebrow">FIND ME ELSEWHERE</p><h2>Follow the <span class="gradient-text-violet">signal.</span></h2></div><p class="section-intro">My channels, gathered in one place. Add your links in <code>site-config.js</code>.</p></div>
+      <div class="social-grid" data-channel-list></div>
+    </section>
+
+    <section class="music-section shell reveal" data-music-section hidden>
+      <div class="music-copy"><p class="eyebrow">OPTIONAL SOUNDTRACK</p><h2>A little atmosphere.</h2><p>Background music is always opt-in. Press play when you're in the mood.</p></div>
+      <div class="music-player glass-card">
+        <div class="music-disc" aria-hidden="true"><span>✳</span></div>
+        <div class="music-track"><strong data-music-title>A little background music</strong><span data-music-artist>Your soundtrack</span><div class="music-progress"><span data-music-progress></span></div></div>
+        <button class="music-play" type="button" data-music-toggle aria-label="Play background music">▶</button>
+        <label class="volume-control" aria-label="Music volume"><span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.01" value="0.45" data-music-volume></label>
+        <audio data-music-audio preload="none"></audio>
+      </div>
+    </section>
+
+    <section class="content-section shell reveal">
+      <div class="section-heading compact-heading"><div><p class="eyebrow">VIDEOS & SIDE QUESTS</p><h2>Things I've <span class="gradient-text-violet">made.</span></h2></div><p class="section-intro">A growing collection of uploads, experiments and creative detours.</p></div>
+      <div class="content-grid" data-creative-grid></div>
+    </section>
+
+    <section class="soft-cta shell reveal"><div><p class="eyebrow">THAT'S THE CREATIVE SIDE</p><h2>Curious about the other half?</h2><p>Step into the workshop and take a look at the engineering projects.</p></div><a class="button button-primary" href="engineering.html">Explore engineering <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="site-footer shell"><a class="footer-brand" href="index.html" data-identity="shortName">YOUR NAME</a><p>Creative things by <span data-identity="name">YOUR NAME</span>.</p><div class="footer-links" data-social-links></div><span class="footer-year">© <span data-current-year>2026</span></span></footer>
+  <dialog class="media-dialog" data-media-dialog aria-label="Media viewer"><button class="dialog-close" type="button" data-dialog-close aria-label="Close viewer">×</button><div class="dialog-content" data-dialog-content></div></dialog>
+</body>
+</html>
