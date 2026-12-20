@@ -1,11 +1,448 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Portfolio</title>
+
+    <style>
+
+        /* GENERAL SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            color: white;
+            background:
+                radial-gradient(ellipse at 15% 15%, #19385b 0%, transparent 45%),
+                radial-gradient(ellipse at 85% 85%, #38204d 0%, transparent 45%),
+                #080b12;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER */
+
+        header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #80baff;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #aab5c9;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 95px auto 75px;
+            padding: 0 25px;
+        }
+
+        .eyebrow {
+            color: #8dbaff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(
+                90deg,
+                #8bc5ff,
+                #c6a5ff
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #a6b1c5;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* MAIN CARDS */
+
+        .portals {
+            max-width: 1050px;
+            margin: auto;
+            padding: 0 25px 100px;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .portal-card {
+            position: relative;
+            overflow: hidden;
+
+            min-height: 340px;
+            padding: 35px;
+
+            display: flex;
+            flex-direction: column;
+
+            border-radius: 24px;
+
+            /* GLASS EFFECT */
+
+            background: rgba(255, 255, 255, 0.055);
+
+            border: 1px solid rgba(255, 255, 255, 0.13);
+
+            backdrop-filter: blur(25px) saturate(140%);
+            -webkit-backdrop-filter: blur(25px) saturate(140%);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+            /* ANIMATION */
+
+            transition:
+                transform 0.4s ease,
+                background 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        /* SUBTLE LIGHT EFFECT */
+
+        .portal-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+
+            background: linear-gradient(
+                135deg,
+                rgba(255,255,255,0.10),
+                transparent 40%
+            );
+
+            opacity: 0.6;
+        }
+
+        /* MOUSE HOVER */
+
+        .portal-card:hover {
+            transform: translateY(-9px) scale(1.025);
+
+            background: rgba(255, 255, 255, 0.095);
+
+            border-color: rgba(255, 255, 255, 0.3);
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+
+        .portal-card:focus-visible {
+            outline: 2px solid #8bc5ff;
+            outline-offset: 5px;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 1;
+
+            height: 100%;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 55px;
+        }
+
+        .card-icon {
+            font-size: 35px;
+        }
+
+        .card-number {
+            color: #9daac0;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .portal-card h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .portal-card p {
+            color: #a9b5c9;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 350px;
+        }
+
+        .card-bottom {
+            margin-top: auto;
+            padding-top: 40px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .explore {
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .arrow {
+            width: 40px;
+            height: 40px;
+
+            display: grid;
+            place-items: center;
+
+            border-radius: 50%;
+            background: rgba(255,255,255,0.09);
+
+            font-size: 20px;
+
+            transition:
+                transform 0.3s,
+                background 0.3s;
+        }
+
+        .portal-card:hover .arrow {
+            transform: translate(3px, -3px);
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* CARD ACCENT COLOURS */
+
+        .engineering {
+            border-color: rgba(113, 181, 255, 0.22);
+        }
+
+        .engineering .explore {
+            color: #91c6ff;
+        }
+
+        .creative {
+            border-color: rgba(197, 144, 255, 0.22);
+        }
+
+        .creative .explore {
+            color: #d3a6ff;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #66748b;
+            font-size: 12px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            header {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .hero {
+                margin-top: 65px;
+            }
+
+            .portals {
+                grid-template-columns: 1fr;
+            }
+
+            .portal-card {
+                min-height: 310px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-    <h1>Welcome to my website!</h1>
-    <p>My personal engineering and creative portfolio.</p>
+
+    <header>
+
+        <a href="index.html" class="logo">
+            PORTFOLIO<span>.</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#portals">Explore</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="eyebrow">
+                PERSONAL PORTFOLIO
+            </div>
+
+            <h1>
+                A space to
+                <span>create, explore</span>
+                and build.
+            </h1>
+
+            <p>
+                Engineering, experimentation, creativity
+                and everything in between.
+                Welcome to my personal universe.
+            </p>
+
+        </section>
+
+
+        <section class="portals" id="portals">
+
+            <a href="engineering.html"
+               class="portal-card engineering">
+
+                <div class="card-content">
+
+                    <div class="card-top">
+                        <div class="card-icon">⚙</div>
+                        <div class="card-number">01 / TECH</div>
+                    </div>
+
+                    <h2>Engineering</h2>
+
+                    <p>
+                        Mechanical design, robotics,
+                        experiments and projects.
+                        A place to document what I build
+                        and everything I learn.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span class="explore">
+                            EXPLORE
+                        </span>
+
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+
+            <a href="creative.html"
+               class="portal-card creative">
+
+                <div class="card-content">
+
+                    <div class="card-top">
+                        <div class="card-icon">✦</div>
+                        <div class="card-number">02 / CREATIVE</div>
+                    </div>
+
+                    <h2>Creative</h2>
+
+                    <p>
+                        YouTube, Twitch, gaming,
+                        videos and personal creations.
+                        A more relaxed space for everything
+                        outside engineering.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span class="explore">
+                            EXPLORE
+                        </span>
+
+                        <span class="arrow">↗</span>
+                    </div>
+
+                </div>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        DESIGNED AND BUILT BY ME · 2026
+    </footer>
+
 </body>
 </html>
