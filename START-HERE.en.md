@@ -1,10 +1,10 @@
 # Welcome — start here
 
-This folder contains the first structured version of your personal portfolio. It is built with **plain HTML, CSS and JavaScript**: no framework, npm installation or subscription is required.
+This folder contains the first two stages of your personal portfolio. It is built with **plain HTML, CSS and JavaScript**. No framework, npm installation or paid hosting is required.
 
 ## 1. Open the website
 
-1. Extract the complete archive.
+1. Extract the complete ZIP archive.
 2. Open the extracted folder. You should see `index.html` directly at its root.
 3. For a reliable local preview, open a terminal in this folder and run:
 
@@ -15,16 +15,16 @@ This folder contains the first structured version of your personal portfolio. It
 4. Open `http://localhost:8000` in your browser.
 5. To stop the local server, return to the terminal and press `Ctrl + C`.
 
-You can also use the **Live Server** extension in Visual Studio Code. The website is static and can be hosted on GitHub Pages.
+A local server is recommended because the featured-video information is loaded from a JSON file.
 
 ## 2. Where to edit information
 
-The main personalisation file is **`site-config.js`**. Use it to change your name, username, profile picture and introduction. The French and English versions of your personal introduction are stored together in this file.
+The main personalisation file is **`site-config.js`**. Use it to change your name, username, profile image, introduction, YouTube links and Spotify playlist URL.
 
 Interface translations live in:
 
-- `translations/fr.js` — French copy;
-- `translations/en.js` — English copy.
+- `translations/fr.js` — French text;
+- `translations/en.js` — English text.
 
 The visual system is in `styles.css`. Interactive behaviour is in `app.js`.
 
@@ -32,49 +32,62 @@ The visual system is in `styles.css`. Interactive behaviour is in `app.js`.
 
 ```text
 portfolio/
-├── index.html                 Homepage and two interactive cards
-├── creative.html              Creative section placeholder
-├── engineering.html           Engineering section placeholder
-├── project.html               Project-page template for Stage 3
-├── styles.css                 Visual identity, responsive layout and motion
-├── app.js                     Language system, mixer and gears
-├── site-config.js             Personal information and configuration
+├── index.html
+├── creative.html
+├── engineering.html
+├── project.html
+├── styles.css
+├── app.js
+├── site-config.js
 ├── translations/
-│   ├── fr.js                  French translations
-│   └── en.js                  English translations
+│   ├── fr.js
+│   └── en.js
+├── data/
+│   └── featured-video.json
+├── scripts/
+│   └── update-featured-video.mjs
+├── .github/workflows/
+│   └── update-featured-video.yml
 ├── assets/
-│   ├── favicon.svg            Website icon
-│   └── images/
-│       └── profile-placeholder.svg
-├── START-HERE.fr.md           French getting-started guide
-├── START-HERE.en.md           This guide
-├── HOW-TO-EDIT.fr.md          French editing guide
-├── HOW-TO-EDIT.en.md          English editing guide
-└── README.md                  Project overview
+│   ├── favicon.svg
+│   └── images/profile-placeholder.svg
+├── START-HERE.fr.md
+├── START-HERE.en.md
+├── HOW-TO-EDIT.fr.md
+├── HOW-TO-EDIT.en.md
+├── QA-REPORT.md
+└── README.md
 ```
 
 **Do not rename files or folders** unless you also update every path that refers to them in the HTML or JavaScript.
 
-## 4. What is already included
+## 4. What is included
 
-- French and English interface, with first-visit browser-language detection.
-- FR / EN selector that remembers the visitor's choice in the same browser.
+- French and English interface, browser-language detection and a remembered FR / EN choice.
 - Configurable personal introduction and replaceable profile image.
-- Two blue/violet glass panels with interactive illustrations.
-- Five-channel mixing console: every fader works with a mouse, touch and keyboard.
-- Three meshing gears: adjacent gears rotate in opposite directions; the speed slider controls rotation and the button pauses it.
-- Working Creative and Engineering destinations with matching visual design and clear descriptions of upcoming work.
-- Responsive layouts, visible keyboard focus and `prefers-reduced-motion` support.
+- Two blue/violet glass panels on the homepage.
+- Five-channel mixing console and three intermeshing gears.
+- Responsive navigation and accessible Creative / Engineering destinations.
+- Creative page with your YouTube channel and Posts links.
+- Featured-video area, with optional automatic selection or a manual ID fallback.
+- Official Spotify playlist embed. Visitors decide when playback starts; the site does not autoplay music.
 
-## 5. What is intentionally planned for later stages
+## 5. Enable automatic YouTube video selection (optional)
 
-Development is progressive:
+The site works without this feature. To have the website automatically highlight your most-viewed upload:
 
-- **Stage 2 — Creative:** YouTube channel, featured video, optional automatic selection through the official YouTube API, and a Spotify playlist embed.
-- **Stage 3 — Engineering:** filterable project archive, project data, reusable case-study pages and media galleries.
-- **Stage 4 — Final polish:** broader compatibility, accessibility, performance and visual testing.
+1. Open the [Google Cloud Console](https://console.cloud.google.com/).
+2. Create or select a project and enable **YouTube Data API v3**.
+3. Create an API key. Restrict it to YouTube Data API v3 if the key restrictions available in your Google Cloud project allow it.
+4. Open your website repository on GitHub.
+5. Go to **Settings → Secrets and variables → Actions**.
+6. Select **New repository secret**.
+7. Use the exact name `YOUTUBE_API_KEY` and paste the key as its value.
+8. Open the **Actions** tab and run **Refresh featured YouTube video** with **Run workflow** to test it.
 
-The Creative and Engineering pages do not pretend these features already exist. They provide functional destinations and clearly identify the next steps.
+The workflow also runs once a week. It scans the channel's uploads playlist using the official API, selects the video with the highest public view count (likes break ties), updates `data/featured-video.json` and commits that JSON file. The API key remains in GitHub Secrets and is never published in the website files.
+
+If you do not add the secret, the workflow skips the update without deleting existing data. You can still set a manual fallback video ID in `site-config.js`, or leave the featured-video area empty until you choose one.
 
 ## 6. Publish with GitHub Pages
 
@@ -85,20 +98,23 @@ The Creative and Engineering pages do not pretend these features already exist. 
 
    ```bash
    git add .
-   git commit -m "Build personal portfolio foundation"
+   git commit -m "Build personal portfolio stage 2"
    git push
    ```
 
-5. In GitHub, open **Settings → Pages** and confirm that the correct branch and `/ (root)` folder are selected.
-6. Once deployment is complete, open your repository's GitHub Pages address.
+5. In GitHub, open **Settings → Pages** and confirm the correct branch and `/ (root)` folder are selected.
+6. After the Pages deployment completes, open your GitHub Pages address.
 
-The site needs no paid server or database. Google Fonts are an optional enhancement loaded from their CDN; system-font fallbacks remain available when the network is unavailable.
+## 7. What is planned next
 
-## 7. Before sharing the website
+- **Stage 3 — Engineering:** filterable project archive, project data, reusable case-study pages and media galleries.
+- **Stage 4 — Final polish:** browser compatibility, accessibility, performance and visual review at the required screen sizes.
 
-- Replace `YOUR NAME` and `@YOUR_USERNAME`.
-- Add a real profile photo, or keep the temporary illustration if you do not want to display one yet.
-- Review both language versions of your introduction in `site-config.js`.
-- Browse the website in both French **and** English.
+## 8. Before sharing the website
+
+- Replace `YOUR NAME` and `@YOUR_USERNAME` in `site-config.js`.
+- Add a real profile photo, or keep the placeholder.
+- Review both language versions of your introduction.
+- Test the website in French and English.
 - Check the mobile and desktop layouts.
-- Never put a secret API key in public JavaScript.
+- Never put a secret API key in public JavaScript or commit it to the repository.

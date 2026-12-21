@@ -1,10 +1,10 @@
 # Modifier le portfolio — guide pas à pas
 
-Ce guide concerne la première version du site. La plupart des changements personnels se font dans `site-config.js` ou dans les fichiers du dossier `translations/`.
+La plupart des changements personnels se font dans **`site-config.js`**. Les textes de l’interface se trouvent dans `translations/` et les changements visuels dans `styles.css`.
 
 ## 1. Changer le nom et l’identifiant
 
-Ouvre `site-config.js` et modifie :
+Ouvre `site-config.js` et modifie la section `identity` :
 
 ```js
 identity: {
@@ -15,29 +15,29 @@ identity: {
 }
 ```
 
-- `name` apparaît dans la présentation.
-- `shortName` apparaît dans le logo et le pied de page. Tu peux y mettre un prénom ou un nom court.
-- `username` est ton identifiant public. Tu peux laisser une chaîne vide si tu ne veux pas l’afficher.
+- `name` apparaît dans la présentation et la carte de profil.
+- `shortName` apparaît dans le logo et le pied de page.
+- `username` est ton identifiant public. Tu peux laisser le texte vide pour ne pas l’afficher.
 
-Garde les guillemets autour des textes. Une virgule sépare chaque propriété, sauf la dernière.
+Conserve les guillemets, les virgules et les accolades.
 
 ## 2. Remplacer la photo de profil
 
-1. Prépare une image carrée, idéalement en WebP, JPG ou PNG.
+1. Prépare une image carrée au format WebP, JPG ou PNG.
 2. Copie-la dans `assets/images/`.
-3. Dans `site-config.js`, remplace le chemin :
+3. Indique son chemin exact dans `site-config.js` :
 
    ```js
    profileImage: "assets/images/ma-photo.webp",
    ```
 
-4. Respecte exactement le nom et les majuscules du fichier.
+4. Enregistre et recharge le site. Si le chemin est incorrect, l’illustration provisoire est utilisée.
 
-Si le chemin est incorrect, l’illustration provisoire est réaffichée. Évite les images énormes : une image carrée optimisée d’environ 300 à 600 pixels de côté suffit généralement pour cette présentation.
+Une image carrée optimisée d’environ 300 à 600 pixels de côté suffit pour l’affichage actuel.
 
 ## 3. Modifier la phrase d’accroche et l’introduction
 
-Toujours dans `site-config.js` :
+Dans `site-config.js`, modifie les deux versions linguistiques :
 
 ```js
 tagline: {
@@ -50,32 +50,82 @@ introduction: {
 },
 ```
 
-Renseigne les deux langues. Le sélecteur FR / EN affiche automatiquement la bonne version.
+Le sélecteur de langue affiche automatiquement le texte correspondant. N’insère pas de balises HTML dans ces champs.
 
-## 4. Ajouter des liens YouTube et Spotify plus tard
+## 4. Modifier les liens YouTube et Publications
 
-La configuration est déjà réservée à l’étape 2 dans `site-config.js` :
+La chaîne fournie est déjà configurée dans `site-config.js` :
 
 ```js
 creative: {
   youtube: {
-    channelUrl: "https://www.youtube.com/@tonchaine",
-    channelName: "Nom de ta chaîne",
-    featuredVideoId: "ID_DE_LA_VIDEO"
+    channelId: "UC6NBEtcHueUF8bz3uI_DqhA",
+    channelUrl: "https://www.youtube.com/channel/UC6NBEtcHueUF8bz3uI_DqhA",
+    postsUrl: "https://www.youtube.com/channel/UC6NBEtcHueUF8bz3uI_DqhA/posts?pvf=CAI%253D",
+    channelName: "",
+    featuredVideoId: ""
   },
-  spotify: {
-    playlistUrl: "https://open.spotify.com/playlist/ID_DE_LA_PLAYLIST"
-  }
+  // ...
 }
 ```
 
-Ces champs préparent la future intégration ; **ils ne créent pas encore de lecteur dans cette première étape**. La sélection automatique de vidéo nécessitera un workflow GitHub Actions et une clé YouTube Data API conservée dans les secrets GitHub, jamais dans `app.js` ni dans `site-config.js`.
+- `channelId` est l’identifiant public utilisé par le script automatique. Ne le change que si tu changes de chaîne.
+- `channelUrl` ouvre la chaîne.
+- `postsUrl` ouvre l’onglet Publications.
+- `channelName` est facultatif. Tu peux le laisser vide : le script automatique pourra récupérer le nom affiché après une exécution réussie.
 
-Le périmètre prévu est YouTube et Spotify. N’ajoute pas Twitch ou TikTok à cette configuration.
+Si tu remplaces la chaîne, modifie ensemble les trois champs relatifs à la chaîne.
 
-## 5. Modifier les textes de l’interface
+## 5. Choisir manuellement une vidéo à la une
 
-Ouvre `translations/fr.js` ou `translations/en.js`. Les textes sont classés par page et par composant : `home`, `creative`, `engineering`, `project`, etc.
+Si tu n’utilises pas le script automatique, colle l’identifiant de 11 caractères de la vidéo dans :
+
+```js
+featuredVideoId: "IDENTIFIANT_DE_LA_VIDEO"
+```
+
+Pour une adresse comme `https://www.youtube.com/watch?v=abcdefghijk`, l’identifiant est `abcdefghijk`. Ne colle pas l’adresse entière dans ce champ. Cet identifiant sert de secours : une vidéo récupérée automatiquement est prioritaire lorsque le fichier JSON en contient une.
+
+## 6. Activer la sélection automatique de la vidéo
+
+Le site contient :
+
+- `scripts/update-featured-video.mjs` — interroge l’API officielle YouTube Data API ;
+- `.github/workflows/update-featured-video.yml` — exécute le script chaque semaine ou à la demande ;
+- `data/featured-video.json` — fichier public lu par la page.
+
+Pour activer la fonction :
+
+1. Ouvre la [Google Cloud Console](https://console.cloud.google.com/).
+2. Crée ou sélectionne un projet et active **YouTube Data API v3**.
+3. Crée une clé API et, si possible, limite-la à YouTube Data API v3.
+4. Dans ton dépôt GitHub, ouvre **Settings → Secrets and variables → Actions**.
+5. Choisis **New repository secret**.
+6. Donne exactement le nom `YOUTUBE_API_KEY` et colle ta clé comme valeur.
+7. Ouvre **Actions → Refresh featured YouTube video → Run workflow**.
+8. Vérifie que l’exécution réussit et qu’un nouveau commit met à jour `data/featured-video.json`.
+
+Le script parcourt la playlist des vidéos mises en ligne, récupère les statistiques publiques et sélectionne la vidéo qui a le plus de vues. Les mentions J’aime ne servent qu’à départager une égalité. Le workflow s’exécute une fois par semaine pour éviter d’interroger l’API à chaque visite du site.
+
+**Sécurité :** ne colle jamais la clé API dans `site-config.js`, `app.js`, `data/featured-video.json`, le fichier du workflow, une capture d’écran ou un commit public. Si une clé est publiée par erreur, révoque-la dans Google Cloud et crée-en une nouvelle.
+
+Sans ce secret, le script quitte sans modifier le fichier JSON. Le site reste utilisable avec un identifiant vidéo manuel ou avec l’emplacement de vidéo vide.
+
+## 7. Modifier la playlist Spotify
+
+Dans `site-config.js`, remplace l’adresse :
+
+```js
+spotify: {
+  playlistUrl: "https://open.spotify.com/playlist/IDENTIFIANT_DE_LA_PLAYLIST"
+}
+```
+
+Utilise une adresse normale de playlist Spotify. La page extrait son identifiant et construit le lecteur officiel. Il n’y a pas de lecture automatique : le visiteur garde le contrôle. Le lecteur doit garder au moins 280 pixels de largeur pour que son interface audio ne soit pas coupée.
+
+## 8. Modifier les traductions de l’interface
+
+Ouvre `translations/fr.js` ou `translations/en.js`. Les textes sont classés par page et par composant : `home`, `creative`, `engineering`, `project` et `footer`.
 
 Exemple :
 
@@ -87,53 +137,44 @@ home: {
 }
 ```
 
-Ne modifie que la valeur entre guillemets. Conserve les noms des propriétés, les accolades et les virgules : le JavaScript s’appuie sur ces clés pour retrouver les textes. Après une modification, recharge la page et teste les deux langues.
+Ne modifie que le texte entre guillemets. Conserve les noms des propriétés, les accolades et les virgules. Après une modification, recharge le site et vérifie les deux langues.
 
-## 6. Ajouter des médias
+## 9. Ajouter des médias et de futurs projets
 
-- Images de profil : `assets/images/`.
-- Pour les médias des futurs projets, crée un dossier dédié à chaque projet, par exemple `assets/images/projets/nom-du-projet/`.
-- Les GIF peuvent être ajoutés comme des images ordinaires dans une future galerie.
-- Les vidéos volumineuses doivent être intégrées depuis un service adapté plutôt que commitées directement dans le dépôt GitHub.
+- Photo de profil : `assets/images/`.
+- Médias de futurs projets : crée un dossier dédié, par exemple `assets/images/projects/nom-du-robot/`.
+- Les GIF peuvent être stockés à côté des images du projet.
+- Les vidéos volumineuses doivent généralement être intégrées depuis un service adapté plutôt qu’ajoutées directement au dépôt.
 
-Cette structure de médias est une convention de préparation ; la galerie de projets sera construite à l’étape 3.
+Le catalogue Ingénierie appartient à une étape ultérieure. Pour le moment, `engineering.projects` est seulement réservé dans `site-config.js` et `project.html` est un modèle provisoire. N’ajoute pas de lien vers un projet tant que ses données et sa page ne sont pas prêtes.
 
-## 7. Modifier les couleurs et les effets
+## 10. Modifier les couleurs et les effets
 
-Dans `styles.css`, commence par le bloc `:root` tout en haut du fichier :
+Dans `styles.css`, commence par les variables du bloc `:root` :
 
 - `--bg` : fond général ;
-- `--blue` et `--blue-strong` : accents bleus ;
-- `--violet` et `--violet-strong` : accents violets ;
+- `--blue` / `--blue-strong` : accents bleus ;
+- `--violet` / `--violet-strong` : accents violets ;
 - `--ink` : texte principal ;
-- `--muted` : texte secondaire.
+- `--muted` : texte secondaire ;
+- `--radius-*` : rayons des coins.
 
-Les espacements, rayons et ombres sont également définis par des variables. Change une variable à la fois, puis regarde le rendu sur ordinateur et sur mobile.
+Change une ou deux valeurs à la fois, puis vérifie le site sur ordinateur et mobile.
 
-## 8. Comprendre les interactions
+## 11. Dépannage courant
 
-- Les cinq faders de la console sont dans `index.html`. Leurs valeurs initiales sont les attributs `value` des éléments `input`.
-- Les engrenages sont dessinés en SVG dans `index.html`. `app.js` génère leur profil denté et gère la vitesse et la pause.
-- Les animations de révélation et les effets lumineux des cartes sont gérés par `app.js` et `styles.css`.
+**Les nouveaux textes ne s’affichent pas.** Vérifie les guillemets, les virgules et les accolades, puis recharge complètement la page.
 
-Pour respecter l’accessibilité, ne supprime pas les labels des curseurs ni les styles `:focus-visible`. Les animations doivent continuer à respecter `prefers-reduced-motion`.
+**La photo de profil n’apparaît pas.** Vérifie qu’elle se trouve dans `assets/images/` et que son chemin correspond exactement à `profileImage`.
 
-## 9. Ajouter un projet à l’étape 3
+**Le lien YouTube est masqué.** Vérifie que `channelUrl` est une adresse HTTPS complète sur le domaine `youtube.com`.
 
-La configuration contient déjà `engineering.projects: []`, mais le catalogue n’est pas encore activé. À l’étape 3, chaque projet devra pouvoir recevoir un identifiant unique, un titre, une catégorie, un statut, un résumé, des textes détaillés et des chemins vers ses médias.
+**La zone de vidéo mise en avant est vide.** Renseigne `featuredVideoId` manuellement ou configure le secret `YOUTUBE_API_KEY`, puis lance le workflow GitHub Actions. En cas d’échec, consulte les journaux de l’exécution.
 
-N’ajoute pas un lien vers un projet tant que sa page ou sa donnée n’existe pas : cela éviterait les liens cassés.
+**Le lecteur Spotify est vide.** Vérifie que `playlistUrl` est une adresse de playlist publique Spotify, que l’identifiant est correct et que le navigateur autorise les intégrations Spotify. Le lien direct reste disponible si le lecteur ne se charge pas.
 
-## 10. Dépannage courant
+**Le choix FR / EN n’est pas mémorisé.** Vérifie si le navigateur bloque le stockage local. Le changement de langue doit malgré tout fonctionner pendant la page ouverte.
 
-**La page n’utilise pas les nouveaux textes.** Vérifie les guillemets, les virgules et les accolades dans le fichier modifié. Recharge ensuite complètement la page.
+**Les styles ou scripts manquent.** Garde `styles.css`, `app.js` et `site-config.js` à côté de `index.html` ; ne déplace pas les dossiers `assets/`, `data/` ou `translations/`.
 
-**La photo de profil ne s’affiche pas.** Vérifie que le fichier est bien dans `assets/images/` et que le chemin correspond exactement à celui de `profileImage`.
-
-**Le bouton FR / EN ne semble pas mémoriser le choix.** Vérifie que le navigateur n’interdit pas le stockage local. Le changement de langue doit malgré tout fonctionner pendant la page ouverte.
-
-**Les styles ou les scripts semblent absents.** Vérifie que `styles.css` et `app.js` sont à côté de `index.html`, et que les dossiers `assets/` et `translations/` n’ont pas été déplacés.
-
-**La police ne ressemble pas à la maquette.** Les polices Bricolage Grotesque et Instrument Sans sont chargées depuis Google Fonts. Sans accès à leur CDN, les polices système de remplacement sont utilisées.
-
-**La console du navigateur affiche une erreur.** Ouvre les outils de développement (`F12`), regarde l’onglet Console et vérifie en priorité le nom du fichier et la ligne indiquée.
+**La console affiche une erreur.** Appuie sur `F12`, ouvre l’onglet Console et vérifie d’abord le fichier et la ligne indiqués.

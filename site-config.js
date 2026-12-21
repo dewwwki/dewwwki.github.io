@@ -1,7 +1,6 @@
 /* --------------------------------------------------------------------------
    PERSONAL CONFIGURATION
-   Edit this file to personalise the website. You do not need to edit app.js.
-   Keep the French and English versions of tagline and introduction in sync.
+   Edit this file to personalise the website. Do not put secret API keys here.
    -------------------------------------------------------------------------- */
 window.SITE_CONFIG = {
   identity: {
@@ -21,15 +20,18 @@ window.SITE_CONFIG = {
     email: ""
   },
 
-  /* Stage 2 settings. YouTube and Spotify only; no Twitch or TikTok. */
+  /* Stage 2 — your real public links. The channel name is filled from the API
+     when the optional GitHub Actions updater has been configured. */
   creative: {
     youtube: {
-      channelUrl: "",
+      channelId: "UC6NBEtcHueUF8bz3uI_DqhA",
+      channelUrl: "https://www.youtube.com/channel/UC6NBEtcHueUF8bz3uI_DqhA",
+      postsUrl: "https://www.youtube.com/channel/UC6NBEtcHueUF8bz3uI_DqhA/posts?pvf=CAI%253D",
       channelName: "",
-      featuredVideoId: ""
+      featuredVideoId: "" // Optional manual fallback: paste the ID from a YouTube video URL.
     },
     spotify: {
-      playlistUrl: ""
+      playlistUrl: "https://open.spotify.com/playlist/59rX67Ukv3nOEzBtZJvLo7?si=klVsPdDCQT-Q1PAJgoDa8A"
     }
   },
 

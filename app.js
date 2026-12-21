@@ -10,6 +10,7 @@
   const profileFallback = "assets/images/profile-placeholder.svg";
   let language = detectLanguage();
   let gearManuallyPaused = false;
+  let featuredVideoRecord = null;
 
   document.documentElement.classList.add("js");
 
@@ -105,6 +106,9 @@
     document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
       element.setAttribute("alt", translate(element.dataset.i18nAlt));
     });
+    document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+      element.setAttribute("title", translate(element.dataset.i18nTitle));
+    });
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
@@ -113,6 +117,7 @@
     const title = translate(`meta.${page}Title`);
     if (title) document.title = title;
     updateGearButton();
+    renderFeaturedVideo();
   }
 
   function setLanguage(nextLanguage) {
@@ -270,6 +275,142 @@
     });
   }
 
+  function setSafeExternalLink(selector, rawUrl, allowedHost) {
+    const link = document.querySelector(selector);
+    if (!link) return null;
+
+    try {
+      const url = new URL(String(rawUrl || ""));
+      if (url.protocol !== "https:" || !allowedHost(url.hostname)) throw new Error("Untrusted URL");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.hidden = false;
+      return url;
+    } catch (error) {
+      link.hidden = true;
+      return null;
+    }
+  }
+
+  function isYoutubeHost(hostname) {
+    return hostname === "youtube.com" || hostname.endsWith(".youtube.com");
+  }
+
+  function renderFeaturedVideo() {
+    const emptyState = document.querySelector("[data-featured-video-empty]");
+    const readyState = document.querySelector("[data-featured-video-ready]");
+    const player = document.querySelector("[data-youtube-player]");
+    if (!emptyState || !readyState || !player) return;
+
+    const youtubeConfig = config.creative?.youtube || {};
+    const video = featuredVideoRecord?.video || null;
+    const configuredFallbackId = String(youtubeConfig.featuredVideoId || "").trim();
+    const videoId = String(video?.videoId || configuredFallbackId).trim();
+
+    if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) {
+      emptyState.hidden = false;
+      readyState.hidden = true;
+      player.removeAttribute("src");
+      player.dataset.videoId = "";
+      return;
+    }
+
+    emptyState.hidden = true;
+    readyState.hidden = false;
+    player.hidden = false;
+    if (player.dataset.videoId !== videoId) {
+      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0`;
+      player.dataset.videoId = videoId;
+    }
+    player.title = `${translate("creative.videoFrameTitle")}: ${video?.title || translate("creative.manualVideoTitle")}`;
+
+    const title = document.querySelector("[data-video-title]");
+    if (title) title.textContent = video?.title || translate("creative.manualVideoTitle");
+
+    const views = document.querySelector("[data-video-views]");
+    if (views) {
+      const hasViews = video && video.viewCount !== undefined && video.viewCount !== null && video.viewCount !== "";
+      views.hidden = !hasViews;
+      if (hasViews) {
+        const formattedViews = new Intl.NumberFormat(language).format(Number(video.viewCount) || 0);
+        views.textContent = `${formattedViews} ${translate("creative.views")}`;
+      }
+    }
+
+    const published = document.querySelector("[data-video-date]");
+    if (published) {
+      const parsedDate = video?.publishedAt ? new Date(video.publishedAt) : null;
+      const validDate = parsedDate && !Number.isNaN(parsedDate.getTime());
+      published.hidden = !validDate;
+      if (validDate) {
+        const formattedDate = new Intl.DateTimeFormat(language, {dateStyle: "medium"}).format(parsedDate);
+        published.textContent = `${translate("creative.published")} ${formattedDate}`;
+      }
+    }
+
+    const watchLink = document.querySelector("[data-video-watch-link]");
+    if (watchLink) {
+      watchLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+      watchLink.target = "_blank";
+      watchLink.rel = "noopener noreferrer";
+      watchLink.hidden = false;
+    }
+  }
+
+  async function setupCreativePage() {
+    if (document.body.dataset.page !== "creative") return;
+
+    const creativeConfig = config.creative || {};
+    const youtubeConfig = creativeConfig.youtube || {};
+    const spotifyConfig = creativeConfig.spotify || {};
+
+    setSafeExternalLink("[data-youtube-channel-link]", youtubeConfig.channelUrl, isYoutubeHost);
+    setSafeExternalLink("[data-youtube-posts-link]", youtubeConfig.postsUrl, isYoutubeHost);
+
+    const initialChannelName = String(youtubeConfig.channelName || "").trim();
+    const channelNameElement = document.querySelector("[data-youtube-channel-name]");
+    if (channelNameElement && initialChannelName) channelNameElement.textContent = initialChannelName;
+
+    const spotifyUrl = setSafeExternalLink(
+      "[data-spotify-open-link]",
+      spotifyConfig.playlistUrl,
+      (hostname) => hostname === "open.spotify.com"
+    );
+    const spotifyFrame = document.querySelector("[data-spotify-frame]");
+    const spotifyFallback = document.querySelector("[data-spotify-fallback]");
+    if (spotifyFrame && spotifyUrl) {
+      const playlistMatch = spotifyUrl.pathname.match(/(?:^|\/)playlist\/([A-Za-z0-9]+)(?:\/|$)/);
+      if (playlistMatch) {
+        spotifyFrame.src = `https://open.spotify.com/embed/playlist/${encodeURIComponent(playlistMatch[1])}?utm_source=generator&theme=0`;
+        spotifyFrame.hidden = false;
+        if (spotifyFallback) spotifyFallback.hidden = true;
+      } else {
+        spotifyFrame.hidden = true;
+        if (spotifyFallback) spotifyFallback.hidden = false;
+      }
+    } else {
+      if (spotifyFrame) spotifyFrame.hidden = true;
+      if (spotifyFallback) spotifyFallback.hidden = false;
+    }
+
+    try {
+      const response = await fetch("data/featured-video.json", {cache: "no-store"});
+      if (response.ok) {
+        const data = await response.json();
+        if (data && typeof data === "object") {
+          featuredVideoRecord = data;
+          const apiChannelName = String(data.channel?.title || "").trim();
+          if (channelNameElement && apiChannelName) channelNameElement.textContent = apiChannelName;
+        }
+      }
+    } catch (error) {
+      // A file:// preview or a temporarily unavailable data file should not break the page.
+    }
+
+    renderFeaturedVideo();
+  }
+
   function setupExternalLinks() {
     document.querySelectorAll('a[href^="http://"], a[href^="https://"]').forEach((link) => {
       if (link.hostname !== window.location.hostname) {
@@ -287,5 +428,6 @@
   setupGears();
   setupRevealAnimations();
   setupCardLighting();
+  void setupCreativePage();
   setupExternalLinks();
 })();

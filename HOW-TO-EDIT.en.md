@@ -1,10 +1,10 @@
 # Edit the portfolio — step-by-step guide
 
-This guide applies to the first version of the website. Most personal changes are made in `site-config.js` or in the files inside `translations/`.
+Most personal changes are made in **`site-config.js`**. Interface wording is in `translations/`, and visual changes are in `styles.css`.
 
 ## 1. Change your name and username
 
-Open `site-config.js` and edit:
+Open `site-config.js` and edit the `identity` section:
 
 ```js
 identity: {
@@ -15,29 +15,29 @@ identity: {
 }
 ```
 
-- `name` appears in the introduction.
-- `shortName` appears in the logo and footer. Use a first name or a shorter display name.
-- `username` is your public handle. You can leave it as an empty string if you do not want to show it.
+- `name` appears in the homepage introduction and profile card.
+- `shortName` appears in the logo and footer.
+- `username` is your public handle. Leave it empty if you do not want it shown.
 
-Keep the quotation marks around text values. A comma separates properties, except for the final property in an object.
+Keep the quotation marks and commas. Do not remove the surrounding braces.
 
 ## 2. Replace the profile picture
 
-1. Prepare a square image, ideally WebP, JPG or PNG.
+1. Prepare a square WebP, JPG or PNG image.
 2. Copy it into `assets/images/`.
-3. In `site-config.js`, change the path:
+3. Set its exact path in `site-config.js`:
 
    ```js
    profileImage: "assets/images/my-photo.webp",
    ```
 
-4. Match the filename and capitalisation exactly.
+4. Save and reload the site. If the image path is wrong, the placeholder illustration is used instead.
 
-If the path is invalid, the temporary illustration is shown instead. Avoid huge files: an optimised square image around 300–600 pixels wide is generally enough for this profile display.
+An optimised square image around 300–600 pixels wide is enough for the current profile display.
 
 ## 3. Edit the tagline and introduction
 
-Still in `site-config.js`:
+In `site-config.js`, change both language values:
 
 ```js
 tagline: {
@@ -50,32 +50,82 @@ introduction: {
 },
 ```
 
-Provide both languages. The FR / EN selector automatically displays the appropriate version.
+The language selector displays the matching value. Do not put HTML tags in these text fields.
 
-## 4. Add YouTube and Spotify links later
+## 4. Change the YouTube channel and Posts links
 
-The Stage 2 configuration is already reserved in `site-config.js`:
+The supplied channel is already configured in `site-config.js`:
 
 ```js
 creative: {
   youtube: {
-    channelUrl: "https://www.youtube.com/@yourchannel",
-    channelName: "Your channel name",
-    featuredVideoId: "VIDEO_ID"
+    channelId: "UC6NBEtcHueUF8bz3uI_DqhA",
+    channelUrl: "https://www.youtube.com/channel/UC6NBEtcHueUF8bz3uI_DqhA",
+    postsUrl: "https://www.youtube.com/channel/UC6NBEtcHueUF8bz3uI_DqhA/posts?pvf=CAI%253D",
+    channelName: "",
+    featuredVideoId: ""
   },
-  spotify: {
-    playlistUrl: "https://open.spotify.com/playlist/PLAYLIST_ID"
-  }
+  // ...
 }
 ```
 
-These fields prepare the future integration; **they do not create a player in this first stage**. Automatic video selection will require a GitHub Actions workflow and a YouTube Data API key stored in GitHub repository secrets, never in `app.js` or `site-config.js`.
+- `channelId` is the public channel ID used by the optional API updater. Do not replace it unless the channel changes.
+- `channelUrl` opens the channel itself.
+- `postsUrl` opens the Posts tab.
+- `channelName` is optional. Leave it blank and the API updater can fill the displayed channel title after it runs successfully.
 
-The planned scope is YouTube and Spotify. Do not add Twitch or TikTok to this configuration.
+If you ever replace the channel, update all three channel fields together.
 
-## 5. Edit interface translations
+## 5. Set a manual featured video
 
-Open `translations/fr.js` or `translations/en.js`. Text is organised by page and component: `home`, `creative`, `engineering`, `project`, and so on.
+If you do not use the automatic updater, paste the 11-character video ID into:
+
+```js
+featuredVideoId: "YOUR_VIDEO_ID"
+```
+
+For a link such as `https://www.youtube.com/watch?v=abcdefghijk`, the ID is `abcdefghijk`. Do not paste the whole URL into this field. The manual ID is a fallback: an automatically retrieved video takes priority when the JSON data contains one.
+
+## 6. Enable automatic featured-video selection
+
+The website includes:
+
+- `scripts/update-featured-video.mjs` — calls the official YouTube Data API;
+- `.github/workflows/update-featured-video.yml` — runs weekly and on demand;
+- `data/featured-video.json` — the public metadata file read by the page.
+
+To activate it:
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/).
+2. Create or select a project and enable **YouTube Data API v3**.
+3. Create an API key and, where available, restrict it to YouTube Data API v3.
+4. In your GitHub repository, open **Settings → Secrets and variables → Actions**.
+5. Choose **New repository secret**.
+6. Name it exactly `YOUTUBE_API_KEY` and paste your key as the value.
+7. Open **Actions → Refresh featured YouTube video → Run workflow**.
+8. Check that the run succeeds and that `data/featured-video.json` receives a new commit.
+
+The updater scans the uploads playlist, reads public video statistics and selects the upload with the highest view count. Likes are used only to break a tie. The workflow runs weekly to avoid repeated API calls on every website visit.
+
+**Security:** never paste the API key into `site-config.js`, `app.js`, `data/featured-video.json`, a workflow file, a screenshot or a public commit. If a key is accidentally committed, revoke it in Google Cloud and create a replacement.
+
+If the secret is not present, the updater exits without changing the JSON file. The website remains usable with the manual video ID or with the empty featured-video placeholder.
+
+## 7. Change the Spotify playlist
+
+In `site-config.js`, replace the URL:
+
+```js
+spotify: {
+  playlistUrl: "https://open.spotify.com/playlist/YOUR_PLAYLIST_ID"
+}
+```
+
+Use a normal Spotify playlist URL. The page extracts the playlist ID and builds the official responsive embed. The player does not autoplay; visitors control playback. Keep its container at least 280 pixels wide so the Spotify audio layout is not clipped.
+
+## 8. Edit interface translations
+
+Open `translations/fr.js` or `translations/en.js`. Text is organised by page and component: `home`, `creative`, `engineering`, `project`, and `footer`.
 
 Example:
 
@@ -87,53 +137,44 @@ home: {
 }
 ```
 
-Only edit the value inside the quotation marks. Keep property names, braces and commas intact: the JavaScript uses those keys to find each translation. After editing, reload the page and test both languages.
+Only edit the text inside quotation marks. Keep property names, braces and commas intact. After editing, reload the site and switch between French and English.
 
-## 6. Add media
+## 9. Add media and future projects
 
-- Profile images: `assets/images/`.
-- For future project media, create a dedicated folder for each project, for example `assets/images/projects/project-name/`.
-- GIFs can be added as ordinary images to a future gallery.
-- Large videos should be embedded from a suitable service rather than committed directly to the GitHub repository.
+- Profile image: `assets/images/`.
+- Future project media: create a dedicated folder such as `assets/images/projects/robot-name/`.
+- GIFs can be stored alongside project images.
+- Large videos should normally be embedded from a suitable service rather than committed to the repository.
 
-This media structure is a preparation convention; the project gallery will be implemented in Stage 3.
+The Engineering project catalogue is a later stage. For now, `engineering.projects` is reserved in `site-config.js`, and `project.html` is only a placeholder template. Do not add a link to a project page until its data and page are implemented.
 
-## 7. Change colours and effects
+## 10. Change colours and effects
 
-In `styles.css`, start with the `:root` block at the very top of the file:
+In `styles.css`, start with the `:root` variables:
 
 - `--bg`: overall background;
-- `--blue` and `--blue-strong`: blue accents;
-- `--violet` and `--violet-strong`: violet accents;
+- `--blue` / `--blue-strong`: blue accents;
+- `--violet` / `--violet-strong`: violet accents;
 - `--ink`: main text;
-- `--muted`: secondary text.
+- `--muted`: secondary text;
+- `--radius-*`: shared corner radii.
 
-Spacing, corner radii and shadows are also defined as variables. Change one variable at a time, then inspect desktop and mobile layouts.
+Change one or two values at a time, then inspect the site at desktop and mobile widths.
 
-## 8. Understand the interactions
+## 11. Common troubleshooting
 
-- The five mixer faders are in `index.html`. Their initial positions are the `value` attributes on the `input` elements.
-- The gears are drawn as SVG in `index.html`. `app.js` generates their tooth profile and controls speed and pause state.
-- Reveal animations and card lighting are handled by `app.js` and `styles.css`.
+**The page does not show my new text.** Check quotation marks, commas and braces, then perform a full reload.
 
-For accessibility, do not remove the range labels or `:focus-visible` styles. Animations must continue to respect `prefers-reduced-motion`.
+**The profile picture is missing.** Check that the file is in `assets/images/` and that the path exactly matches `profileImage`.
 
-## 9. Add a project in Stage 3
+**The YouTube channel link is hidden.** Confirm that `channelUrl` is a complete HTTPS URL on `youtube.com`.
 
-The configuration already contains `engineering.projects: []`, but the archive is not active yet. In Stage 3, each project will be able to receive a unique ID, title, category, status, summary, detailed text and media paths.
+**The featured-video box is empty.** Either set `featuredVideoId` manually or configure the `YOUTUBE_API_KEY` secret and run the GitHub Actions workflow. Check the Actions log if the run fails.
 
-Do not add a link to a project until its data or page exists; this avoids broken links.
+**The Spotify player is blank.** Confirm that `playlistUrl` is a public Spotify playlist link, that the playlist ID is correct, and that your browser allows Spotify embeds. The direct Spotify link remains available when the embed cannot load.
 
-## 10. Common troubleshooting
+**The FR / EN choice is not remembered.** Check whether the browser blocks local storage. Language switching should still work during the current page view.
 
-**The page does not show the updated text.** Check quotation marks, commas and braces in the edited file, then perform a full reload.
+**Styles or scripts are missing.** Keep `styles.css`, `app.js` and `site-config.js` beside `index.html`; do not move the `assets/`, `data/` or `translations/` folders.
 
-**The profile picture does not appear.** Check that the file is in `assets/images/` and that the path exactly matches `profileImage`.
-
-**The FR / EN button does not remember the choice.** Check whether the browser blocks local storage. Language switching should still work during the current page view.
-
-**Styles or scripts appear to be missing.** Make sure `styles.css` and `app.js` are beside `index.html`, and that the `assets/` and `translations/` folders have not been moved.
-
-**The font does not match the design.** Bricolage Grotesque and Instrument Sans are loaded from Google Fonts. Without access to that CDN, system-font fallbacks are used.
-
-**The browser console shows an error.** Open developer tools (`F12`), check the Console tab, and first verify the filename and line number shown.
+**The browser console shows an error.** Press `F12`, open the Console tab and check the reported file and line number first.
