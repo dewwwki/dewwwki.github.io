@@ -1,51 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16"><meta name="description" content="Videos, streams, experiments and creative projects.">
-  <title>Creative Universe — Personal Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="La section créative de mon portfolio personnel." data-i18n-content="meta.creativeDescription">
+  <title data-i18n="meta.creativeTitle">Univers créatif — Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><script src="site-config.js" defer></script><script src="app.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="translations/fr.js" defer></script><script src="translations/en.js" defer></script><script src="site-config.js" defer></script><script src="app.js" defer></script>
 </head>
 <body data-page="creative">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
   <div class="ambient ambient-blue" aria-hidden="true"></div><div class="ambient ambient-violet" aria-hidden="true"></div><div class="ambient ambient-cyan" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
-  <header class="site-header shell">
-    <a class="wordmark" href="index.html" aria-label="Home"><span class="wordmark-symbol"><span></span><span></span></span><span class="wordmark-name" data-identity="shortName">YOUR NAME</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link is-active" href="creative.html">Creative</a><a class="nav-link" href="engineering.html">Engineering</a></nav>
-    <a class="header-cta" href="index.html#portals"><span aria-hidden="true">↖</span> Home</a>
-  </header>
-  <main>
-    <section class="page-hero shell">
-      <div class="page-hero-copy reveal"><p class="eyebrow"><span class="eyebrow-dot violet-dot"></span> 01 / THE PLAYGROUND</p><h1>A little less<br><span class="gradient-text-violet">serious.</span></h1><p class="page-lede">Videos, games, ideas and experiments. The creative side is where I get to play, try things, and share the process.</p><div class="page-hero-meta"><span class="meta-pulse"></span> THE CREATIVE UNIVERSE OF <strong data-identity="name">YOUR NAME</strong></div></div>
-      <div class="creative-hero-art reveal" aria-hidden="true"><div class="creative-hero-halo"></div><div class="creative-hero-glass"><span class="hero-glass-shine"></span><span class="hero-glass-star">✳</span></div><div class="floating-label label-one">MAKE / PLAY / REPEAT</div><div class="floating-label label-two">CREATIVE LOG — 001</div></div>
+  <header class="site-header"><div class="header-inner shell">
+    <a class="brand" href="index.html" aria-label="Portfolio — accueil" data-i18n-aria-label="nav.homeAria"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name" data-identity="shortName">YOUR NAME</span></a>
+    <nav class="main-nav" aria-label="Navigation principale" data-i18n-aria-label="nav.primaryAria"><a class="nav-link" href="index.html"><span data-i18n="nav.home">Accueil</span></a><a class="nav-link" href="creative.html" aria-current="page"><span data-i18n="nav.creative">Créatif</span></a><a class="nav-link" href="engineering.html"><span data-i18n="nav.engineering">Ingénierie</span></a></nav>
+    <div class="header-actions"><div class="language-switch" role="group" aria-label="Choisir la langue" data-i18n-aria-label="a11y.languageSwitch"><button type="button" data-language="fr" aria-pressed="true">FR</button><span aria-hidden="true"></span><button type="button" data-language="en" aria-pressed="false">EN</button></div></div>
+  </div></header>
+  <main id="main">
+    <section class="page-hero shell" aria-labelledby="page-title">
+      <div class="page-hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot violet-dot"></span><span data-i18n="creative.eyebrow">01 / LE LABORATOIRE CRÉATIF</span></p>
+        <h1 id="page-title"><span data-i18n="creative.titleLine1">Créer,</span><br><span class="gradient-text-violet" data-i18n="creative.titleLine2">tester, recommencer.</span></h1>
+        <p class="page-lede" data-i18n="creative.description">Cette section accueillera mes vidéos, mes projets multimédias et les coulisses de leur création. Je préfère construire un espace soigné plutôt que publier une galerie vide.</p>
+        <div class="page-hero-meta"><span class="meta-pulse violet-pulse"></span><strong data-i18n="creative.status">ÉTAPE 2 · EN PRÉPARATION</strong><span data-i18n="creative.meta">YOUTUBE + SPOTIFY</span></div>
+      </div>
+      <div class="creative-hero-art reveal" aria-hidden="true"><div class="creative-hero-halo"></div><div class="creative-hero-glass"><span class="hero-glass-shine"></span><span class="hero-glass-star">✳</span></div><div class="floating-label label-one" data-i18n="creative.artLabel1">MAKE / PLAY / REPEAT</div><div class="floating-label label-two" data-i18n="creative.artLabel2">CREATIVE LOG — 001</div></div>
     </section>
 
-    <section class="social-section shell reveal">
-      <div class="section-heading compact-heading"><div><p class="eyebrow">FIND ME ELSEWHERE</p><h2>Follow the <span class="gradient-text-violet">signal.</span></h2></div><p class="section-intro">My channels, gathered in one place. Add your links in <code>site-config.js</code>.</p></div>
-      <div class="social-grid" data-channel-list></div>
-    </section>
-
-    <section class="music-section shell reveal" data-music-section hidden>
-      <div class="music-copy"><p class="eyebrow">OPTIONAL SOUNDTRACK</p><h2>A little atmosphere.</h2><p>Background music is always opt-in. Press play when you're in the mood.</p></div>
-      <div class="music-player glass-card">
-        <div class="music-disc" aria-hidden="true"><span>✳</span></div>
-        <div class="music-track"><strong data-music-title>A little background music</strong><span data-music-artist>Your soundtrack</span><div class="music-progress"><span data-music-progress></span></div></div>
-        <button class="music-play" type="button" data-music-toggle aria-label="Play background music">▶</button>
-        <label class="volume-control" aria-label="Music volume"><span aria-hidden="true">♪</span><input type="range" min="0" max="1" step="0.01" value="0.45" data-music-volume></label>
-        <audio data-music-audio preload="none"></audio>
+    <section class="coming-section shell reveal" aria-labelledby="creative-coming-title">
+      <div class="coming-card glass-card">
+        <div class="coming-card-mark coming-mark-violet" aria-hidden="true">✳</div>
+        <div class="coming-card-copy">
+          <p class="eyebrow"><span class="eyebrow-dot violet-dot"></span><span data-i18n="creative.comingEyebrow">PROCHAINE ÉTAPE</span></p>
+          <h2 id="creative-coming-title"><span data-i18n="creative.comingTitle1">Le studio prend</span> <span class="gradient-text-violet" data-i18n="creative.comingTitle2">forme.</span></h2>
+          <p data-i18n="creative.comingDescription">La prochaine version intégrera une présentation de ma chaîne YouTube, une vidéo mise en avant et un lecteur de playlist Spotify officiel. Aucun son ne sera lancé automatiquement.</p>
+          <div class="feature-chips"><span><i aria-hidden="true">▶</i> YouTube</span><span><i aria-hidden="true">♫</i> Spotify</span><span data-i18n="creative.chipNoAutoplay">Lecture contrôlée</span></div>
+          <a class="button button-secondary" href="index.html#directions"><span data-i18n="creative.backHome">Retour à l’accueil</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="coming-visual coming-visual-violet" aria-hidden="true"><div class="coming-visual-disc"></div><div class="coming-visual-ring ring-a"></div><div class="coming-visual-ring ring-b"></div><span class="coming-visual-symbol">▶</span></div>
       </div>
     </section>
 
-    <section class="content-section shell reveal">
-      <div class="section-heading compact-heading"><div><p class="eyebrow">VIDEOS & SIDE QUESTS</p><h2>Things I've <span class="gradient-text-violet">made.</span></h2></div><p class="section-intro">A growing collection of uploads, experiments and creative detours.</p></div>
-      <div class="content-grid" data-creative-grid></div>
-    </section>
-
-    <section class="soft-cta shell reveal"><div><p class="eyebrow">THAT'S THE CREATIVE SIDE</p><h2>Curious about the other half?</h2><p>Step into the workshop and take a look at the engineering projects.</p></div><a class="button button-primary" href="engineering.html">Explore engineering <span aria-hidden="true">↗</span></a></section>
+    <section class="page-note shell reveal"><span class="page-note-line"></span><p data-i18n="creative.note">Les liens personnels et les médias seront ajoutés depuis le fichier de configuration, sans devoir modifier la mise en page.</p></section>
   </main>
-  <footer class="site-footer shell"><a class="footer-brand" href="index.html" data-identity="shortName">YOUR NAME</a><p>Creative things by <span data-identity="name">YOUR NAME</span>.</p><div class="footer-links" data-social-links></div><span class="footer-year">© <span data-current-year>2026</span></span></footer>
-  <dialog class="media-dialog" data-media-dialog aria-label="Media viewer"><button class="dialog-close" type="button" data-dialog-close aria-label="Close viewer">×</button><div class="dialog-content" data-dialog-content></div></dialog>
+  <footer class="site-footer shell"><a class="footer-brand" href="index.html" data-identity="shortName">YOUR NAME</a><p data-i18n="footer.madeBy">Imaginé, construit et amélioré au fil du temps.</p><div class="footer-links"><a href="index.html" data-i18n="nav.home">Accueil</a><a href="engineering.html" data-i18n="nav.engineering">Ingénierie</a></div><span class="footer-year">© <span data-current-year>2026</span></span></footer>
 </body>
 </html>

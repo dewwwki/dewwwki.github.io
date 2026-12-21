@@ -1,46 +1,40 @@
-/*
-  PERSONALISE YOUR WEBSITE HERE.
-  Replace the example values with your own information.
-  Keep empty strings for links you have not created yet.
-*/
-
+/* --------------------------------------------------------------------------
+   PERSONAL CONFIGURATION
+   Edit this file to personalise the website. You do not need to edit app.js.
+   Keep the French and English versions of tagline and introduction in sync.
+   -------------------------------------------------------------------------- */
 window.SITE_CONFIG = {
   identity: {
     name: "YOUR NAME",
-    username: "@YOUR_USERNAME",
     shortName: "YOUR NAME",
-    tagline: "Curiosity, made tangible.",
-    introduction:
-      "I'm a curious builder exploring the space between engineering and creativity. This is where I document what I make, what I learn, and what I want to try next.",
-    email: "",
-    location: "",
-    yearStarted: 2026
-  },
-
-  social: {
-    youtube: "",
-    twitch: "",
-    tiktok: "",
-    github: ""
-  },
-
-  creative: {
-    // Optional. Add an MP3/OGG file to assets/audio/ and put its path here.
-    // Example: src: "assets/audio/my-track.mp3"
-    // Music never starts automatically. Only use audio you have permission to publish.
-    music: {
-      src: "",
-      title: "A little background music",
-      artist: "Your soundtrack"
+    username: "@YOUR_USERNAME",
+    profileImage: "assets/images/profile-placeholder.svg",
+    tagline: {
+      fr: "rendue concrète.",
+      en: "made tangible."
     },
-
-    // Add content entries here. See README.md for examples and supported fields.
-    items: []
+    introduction: {
+      fr: "Un espace personnel pour présenter mes projets créatifs, mes expérimentations et mon parcours technique.",
+      en: "A personal space to share creative projects, experiments and a technical journey."
+    },
+    location: "",
+    email: ""
   },
 
+  /* Stage 2 settings. YouTube and Spotify only; no Twitch or TikTok. */
+  creative: {
+    youtube: {
+      channelUrl: "",
+      channelName: "",
+      featuredVideoId: ""
+    },
+    spotify: {
+      playlistUrl: ""
+    }
+  },
+
+  /* Stage 3 project data will live here (or in a separate projects.js file). */
   engineering: {
-    // Add project entries here. Each project can have its own detail page.
-    // See README.md for a complete example.
     projects: []
   }
 };

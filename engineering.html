@@ -1,37 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16"><meta name="description" content="Mechanical design, robotics, experiments and engineering projects.">
-  <title>Engineering Lab — Personal Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="L’atelier d’ingénierie de mon portfolio personnel." data-i18n-content="meta.engineeringDescription">
+  <title data-i18n="meta.engineeringTitle">Atelier d’ingénierie — Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css"><script src="site-config.js" defer></script><script src="app.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="translations/fr.js" defer></script><script src="translations/en.js" defer></script><script src="site-config.js" defer></script><script src="app.js" defer></script>
 </head>
 <body data-page="engineering">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
   <div class="ambient ambient-blue" aria-hidden="true"></div><div class="ambient ambient-violet" aria-hidden="true"></div><div class="ambient ambient-cyan" aria-hidden="true"></div><div class="noise" aria-hidden="true"></div>
-  <header class="site-header shell">
-    <a class="wordmark" href="index.html" aria-label="Home"><span class="wordmark-symbol"><span></span><span></span></span><span class="wordmark-name" data-identity="shortName">YOUR NAME</span></a>
-    <nav class="main-nav" aria-label="Main navigation"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="creative.html">Creative</a><a class="nav-link is-active" href="engineering.html">Engineering</a></nav>
-    <a class="header-cta" href="index.html#portals"><span aria-hidden="true">↖</span> Home</a>
-  </header>
-  <main>
-    <section class="page-hero engineering-page-hero shell">
-      <div class="page-hero-copy reveal"><p class="eyebrow"><span class="eyebrow-dot"></span> 02 / THE WORKSHOP</p><h1>Ideas into<br><span class="gradient-text">mechanisms.</span></h1><p class="page-lede">A record of things designed, built, tested and improved. From mechanical concepts to experiments that teach me something new.</p><div class="page-hero-meta"><span class="meta-pulse blue-pulse"></span> ENGINEERING NOTES OF <strong data-identity="name">YOUR NAME</strong></div></div>
-      <div class="engineering-hero-art reveal" aria-hidden="true"><div class="engineering-plate"><div class="plate-grid"></div><div class="plate-ring plate-ring-one"></div><div class="plate-ring plate-ring-two"></div><div class="plate-axis axis-x"></div><div class="plate-axis axis-y"></div><div class="plate-core"></div><span class="plate-label">FIG. 001</span><span class="plate-coordinate">X / Y / Z</span></div><div class="engineering-float-tag">DESIGN<br>→ BUILD<br>→ LEARN</div></div>
+  <header class="site-header"><div class="header-inner shell">
+    <a class="brand" href="index.html" aria-label="Portfolio — accueil" data-i18n-aria-label="nav.homeAria"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-name" data-identity="shortName">YOUR NAME</span></a>
+    <nav class="main-nav" aria-label="Navigation principale" data-i18n-aria-label="nav.primaryAria"><a class="nav-link" href="index.html"><span data-i18n="nav.home">Accueil</span></a><a class="nav-link" href="creative.html"><span data-i18n="nav.creative">Créatif</span></a><a class="nav-link" href="engineering.html" aria-current="page"><span data-i18n="nav.engineering">Ingénierie</span></a></nav>
+    <div class="header-actions"><div class="language-switch" role="group" aria-label="Choisir la langue" data-i18n-aria-label="a11y.languageSwitch"><button type="button" data-language="fr" aria-pressed="true">FR</button><span aria-hidden="true"></span><button type="button" data-language="en" aria-pressed="false">EN</button></div></div>
+  </div></header>
+  <main id="main">
+    <section class="page-hero engineering-page-hero shell" aria-labelledby="page-title">
+      <div class="page-hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="engineering.eyebrow">02 / L’ATELIER</span></p>
+        <h1 id="page-title"><span data-i18n="engineering.titleLine1">Des idées aux</span><br><span class="gradient-text" data-i18n="engineering.titleLine2">mécanismes.</span></h1>
+        <p class="page-lede" data-i18n="engineering.description">Un futur carnet de projets pour présenter les concepts, les choix de conception, les essais, les difficultés et les résultats — pas uniquement l’objet terminé.</p>
+        <div class="page-hero-meta"><span class="meta-pulse blue-pulse"></span><strong data-i18n="engineering.status">ÉTAPE 3 · EN PRÉPARATION</strong><span data-i18n="engineering.meta">CONCEVOIR → CONSTRUIRE → APPRENDRE</span></div>
+      </div>
+      <div class="engineering-hero-art reveal" aria-hidden="true"><div class="engineering-plate"><div class="plate-grid"></div><div class="plate-ring plate-ring-one"></div><div class="plate-ring plate-ring-two"></div><div class="plate-axis axis-x"></div><div class="plate-axis axis-y"></div><div class="plate-core"></div><span class="plate-label">FIG. 001</span><span class="plate-coordinate">X / Y / Z</span></div><div class="engineering-float-tag" data-i18n="engineering.artLabel">DESIGN<br>→ BUILD<br>→ LEARN</div></div>
     </section>
 
-    <section class="engineering-intro shell reveal"><div class="intro-rule"></div><p>Not just finished results. The process matters too: the first sketch, the failed attempt, the adjustment, and the moment something finally works.</p><div class="intro-aside">DOCUMENT<br>THE PROCESS</div></section>
-
-    <section class="projects-section shell reveal">
-      <div class="section-heading compact-heading"><div><p class="eyebrow">PROJECT ARCHIVE</p><h2>Selected <span class="gradient-text">projects.</span></h2></div><p class="section-intro">Each project can grow into its own case study, with images, diagrams, videos and technical notes.</p></div>
-      <div class="project-filter-row"><span class="filter-caption">BROWSE THE WORK</span><div class="project-filters" data-project-filters><button class="filter-chip is-selected" type="button" data-filter="all">All projects</button><button class="filter-chip" type="button" data-filter="mechanical">Mechanical</button><button class="filter-chip" type="button" data-filter="robotics">Robotics</button><button class="filter-chip" type="button" data-filter="experiments">Experiments</button></div></div>
-      <div class="project-grid" data-engineering-grid></div>
+    <section class="coming-section shell reveal" aria-labelledby="engineering-coming-title">
+      <div class="coming-card glass-card">
+        <div class="coming-card-mark coming-mark-blue" aria-hidden="true">⌘</div>
+        <div class="coming-card-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="engineering.comingEyebrow">PROCHAINE ÉTAPE</span></p>
+          <h2 id="engineering-coming-title"><span data-i18n="engineering.comingTitle1">L’atelier devient</span> <span class="gradient-text" data-i18n="engineering.comingTitle2">un portfolio.</span></h2>
+          <p data-i18n="engineering.comingDescription">La prochaine version ajoutera un catalogue de projets filtrable et des pages détaillées réutilisables, avec photos, GIF, vidéos, schémas, captures CAO et notes techniques.</p>
+          <div class="feature-chips"><span data-i18n="engineering.chip1">Projets mécaniques</span><span data-i18n="engineering.chip2">Robotique</span><span data-i18n="engineering.chip3">Expérimentations</span></div>
+          <a class="button button-secondary" href="index.html#directions"><span data-i18n="engineering.backHome">Retour à l’accueil</span><span class="button-arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="coming-visual coming-visual-blue" aria-hidden="true"><div class="blueprint-grid"></div><div class="blueprint-ring blueprint-ring-one"></div><div class="blueprint-ring blueprint-ring-two"></div><div class="blueprint-cross">+</div><div class="blueprint-core"></div></div>
+      </div>
     </section>
 
-    <section class="soft-cta shell reveal"><div><p class="eyebrow">MORE THAN MACHINES</p><h2>There's a creative side, too.</h2><p>Outside the workshop: videos, gaming, experiments and other creative projects.</p></div><a class="button button-primary" href="creative.html">Explore creative <span aria-hidden="true">↗</span></a></section>
+    <section class="page-note shell reveal"><span class="page-note-line"></span><p data-i18n="engineering.note">Chaque projet pourra être ajouté dans un fichier de données avec son propre dossier de médias, sans créer une nouvelle page HTML à la main.</p></section>
   </main>
-  <footer class="site-footer shell"><a class="footer-brand" href="index.html" data-identity="shortName">YOUR NAME</a><p>Engineering notes by <span data-identity="name">YOUR NAME</span>.</p><div class="footer-links" data-social-links></div><span class="footer-year">© <span data-current-year>2026</span></span></footer>
+  <footer class="site-footer shell"><a class="footer-brand" href="index.html" data-identity="shortName">YOUR NAME</a><p data-i18n="footer.madeBy">Imaginé, construit et amélioré au fil du temps.</p><div class="footer-links"><a href="index.html" data-i18n="nav.home">Accueil</a><a href="creative.html" data-i18n="nav.creative">Créatif</a></div><span class="footer-year">© <span data-current-year>2026</span></span></footer>
 </body>
 </html>
