@@ -1,0 +1,379 @@
+/* ==========================================================================
+   base.css
+   Fonts, colours and sizes (design tokens), reset, the animated background,
+   page transitions and the "reduced motion" rules.
+
+   TIP: change the colours in :root below to re-theme the whole website.
+   ASTUCE : change les couleurs dans :root pour changer l'allure du site.
+   ========================================================================== */
+
+/* ---------- Fonts: hosted in this folder, no external service ---------- */
+/* Bricolage Grotesque (titles) and Instrument Sans (text): SIL Open Font Licence 1.1,
+   see assets/fonts/LICENSE-*.txt */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-grotesque-latin-opsz.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/instrument-sans-latin-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+
+:root {
+  color-scheme: dark;
+
+  /* Colours */
+  --midnight: #05060f;
+  --navy: #090c1f;
+  --frost: #f4f6ff;   /* titles and important text */
+  --mist: #b9c2e0;    /* paragraphs */
+  --haze: #8893b4;    /* small, quiet text */
+  --cobalt: #4c8dff;  /* the engineering side */
+  --violet: #9b6bff;  /* the creative side */
+
+  /* "-rgb" values let us write rgb(var(--violet-rgb) / .3) for a transparent version */
+  --blue-rgb: 76 141 255;
+  --violet-rgb: 155 107 255;
+  --indigo-rgb: 99 102 241;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-text: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Shapes and spacing */
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-pill: 999px;
+  --pad: clamp(16px, 4vw, 40px);
+  --maxw: 1160px;
+  --header-h: 66px;
+
+  /* Motion: short, soft, never abrupt */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 560ms;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  background: var(--midnight);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* no background here: it would hide the animated scene, which sits behind the page */
+  color: var(--frost);
+  font: 400 1rem/1.6 var(--font-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: rgb(var(--violet-rgb) / 0.45);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--blue-rgb) / 0.95);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Helpers ---------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 0.7em 1.1em;
+  border-radius: var(--r-pill);
+  background: var(--frost);
+  color: var(--midnight);
+  font-weight: 600;
+  transform: translateY(-160%);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline-offset: 2px;
+}
+
+/* ---------- The animated background ---------- */
+/* Three soft colour glows that drift slowly, a faint dot grid, a vignette and a little grain.
+   It sits behind everything and never intercepts the mouse. */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% -10%, #121640 0%, var(--navy) 46%, var(--midnight) 100%);
+  box-shadow: inset 0 0 18vmax rgb(0 0 0 / 0.5);
+}
+
+.scene__layer {
+  position: absolute;
+  inset: -8%;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+}
+
+.scene__blob {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.scene__blob--violet {
+  top: -22vmax;
+  left: -14vmax;
+  background: radial-gradient(closest-side, rgb(var(--violet-rgb) / 0.5), rgb(var(--violet-rgb) / 0) 72%);
+  animation: drift-a 34s var(--ease-inout) infinite alternate;
+}
+
+.scene__blob--blue {
+  top: 8vmax;
+  right: -26vmax;
+  background: radial-gradient(closest-side, rgb(var(--blue-rgb) / 0.42), rgb(var(--blue-rgb) / 0) 72%);
+  animation: drift-b 40s var(--ease-inout) infinite alternate;
+}
+
+.scene__blob--indigo {
+  bottom: -34vmax;
+  left: 18vmax;
+  background: radial-gradient(closest-side, rgb(var(--indigo-rgb) / 0.4), rgb(var(--indigo-rgb) / 0) 72%);
+  animation: drift-c 46s var(--ease-inout) infinite alternate;
+}
+
+@keyframes drift-a {
+  to { transform: translate3d(9vmax, 6vmax, 0) scale(1.08); }
+}
+
+@keyframes drift-b {
+  to { transform: translate3d(-8vmax, 7vmax, 0) scale(0.94); }
+}
+
+@keyframes drift-c {
+  to { transform: translate3d(-6vmax, -8vmax, 0) scale(1.1); }
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1.3px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 28%, #000 10%, transparent 100%);
+  mask-image: radial-gradient(75% 65% at 50% 28%, #000 10%, transparent 100%);
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A soft light that follows the mouse (added by js/fx.js, only on devices with a real mouse) */
+.cursor-light {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  margin: -260px 0 0 -260px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgb(var(--violet-rgb) / 0.13), rgb(var(--blue-rgb) / 0.06) 55%, transparent 100%);
+  transform: translate3d(var(--cx, -999px), var(--cy, -999px), 0);
+  transition: opacity 600ms var(--ease-out);
+}
+
+.cursor-light.is-on {
+  opacity: 1;
+}
+
+/* ---------- One orchestrated entrance, once the texts are ready ---------- */
+/* The class "js" is added by a tiny script in each page; "is-ready" by js/site.js
+   once the language is applied. Without JavaScript nothing is hidden. */
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px; }
+}
+
+.rise {
+  animation: rise var(--dur-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 40ms);
+}
+
+.js:not(.is-ready) .rise {
+  animation-play-state: paused;
+}
+
+.js:not(.is-ready) :is([data-i18n], [data-identity]) {
+  visibility: hidden;
+}
+
+/* Elements that appear when they scroll into view */
+.js [data-reveal] {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Page transitions (supported browsers only) ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: vt-out 220ms ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: vt-in 420ms var(--ease-out) both;
+  }
+
+  html.is-switching::view-transition-old(root) {
+    animation-duration: 140ms;
+  }
+
+  html.is-switching::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+}
+
+@keyframes vt-out {
+  to { opacity: 0; translate: 0 -6px; }
+}
+
+@keyframes vt-in {
+  from { opacity: 0; translate: 0 10px; }
+}
+
+/* ---------- Phones: lighter effects ---------- */
+
+@media (max-width: 720px) {
+  .scene__blob {
+    animation: none;
+  }
+
+  .scene::after {
+    display: none;
+  }
+}
+
+/* ---------- Visitors who asked for less motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scene__blob {
+    animation: none !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .cursor-light {
+    display: none;
+  }
+}

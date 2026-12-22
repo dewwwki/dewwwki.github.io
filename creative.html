@@ -2,177 +2,106 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b16">
-  <meta name="description" content="La section créative de mon portfolio personnel." data-i18n-content="meta.creativeDescription">
-  <meta property="og:description" content="La section créative de mon portfolio personnel." data-i18n-content="meta.creativeDescription">
-  <title data-i18n="meta.creativeTitle">Univers créatif — Portfolio</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="translations/fr.js" defer></script>
-  <script src="translations/en.js" defer></script>
-  <script src="site-config.js" defer></script>
-  <script src="app.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Créatif</title>
+  <meta name="description" content="Vidéos YouTube et playlist Spotify.">
+  <meta name="theme-color" content="#05060f">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-opsz.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://open.spotify.com">
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script>
+    /* hides texts until they are in the right language; gives up after 3 s if a script fails */
+    (function (d) {
+      d.classList.add("js");
+      setTimeout(function () { if (!d.classList.contains("is-ready")) d.classList.remove("js"); }, 3000);
+    })(document.documentElement);
+  </script>
+  <script src="site-config.js" defer blocking="render"></script>
+  <script src="content/translations.js" defer blocking="render"></script>
+  <script src="js/site.js" defer blocking="render"></script>
+  <script src="js/media.js" defer blocking="render"></script>
+  <script src="js/creative.js" defer blocking="render"></script>
+  <script src="js/fx.js" defer></script>
+  <script src="js/hairline-kernel.js" defer></script>
+  <script src="js/hairline-host.js" defer></script>
+  <script src="js/figures/console.js" defer></script>
 </head>
 <body data-page="creative">
-  <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
-  <div class="ambient ambient-blue" aria-hidden="true"></div>
-  <div class="ambient ambient-violet" aria-hidden="true"></div>
-  <div class="ambient ambient-cyan" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
+  <a class="skip-link" href="#main" data-i18n="skip">Aller au contenu</a>
+
+  <div class="scene" aria-hidden="true">
+    <div class="scene__layer">
+      <span class="scene__blob scene__blob--violet"></span>
+      <span class="scene__blob scene__blob--blue"></span>
+      <span class="scene__blob scene__blob--indigo"></span>
+    </div>
+  </div>
 
   <header class="site-header">
-    <div class="header-inner shell">
-      <a class="brand" href="index.html" aria-label="Portfolio — accueil" data-i18n-aria-label="nav.homeAria">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="brand-name" data-identity="shortName">YOUR NAME</span>
+    <a class="brand glass glass--pill" href="index.html">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name" data-identity="name" translate="no">Portfolio</span>
+      <span class="sr-only" data-i18n="brand.home">Retour à l’accueil</span>
+    </a>
+    <nav class="nav glass glass--pill" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label">
+      <span class="nav__thumb" aria-hidden="true"></span>
+      <a href="index.html">
+        <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.2 12 5l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="nav.home">Accueil</span>
       </a>
-      <nav class="main-nav" aria-label="Navigation principale" data-i18n-aria-label="nav.primaryAria">
-        <a class="nav-link" href="index.html"><span data-i18n="nav.home">Accueil</span></a>
-        <a class="nav-link" href="creative.html" aria-current="page"><span data-i18n="nav.creative">Créatif</span></a>
-        <a class="nav-link" href="engineering.html"><span data-i18n="nav.engineering">Ingénierie</span></a>
-      </nav>
-      <div class="header-actions">
-        <div class="language-switch" role="group" aria-label="Choisir la langue" data-i18n-aria-label="a11y.languageSwitch">
-          <button type="button" data-language="fr" aria-pressed="true">FR</button>
-          <span aria-hidden="true"></span>
-          <button type="button" data-language="en" aria-pressed="false">EN</button>
-        </div>
-      </div>
+      <a href="creative.html" aria-current="page">
+        <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="4.5"/><path d="M10.2 9.2v5.6l4.8-2.8z"/></svg>
+        <span data-i18n="nav.creative">Créatif</span>
+      </a>
+      <a href="engineering.html">
+        <svg class="nav__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 9.6l2.4.4v4l-2.4.4-.4.9 1.4 2-2.8 2.8-2-1.4-.9.4-.4 2.4h-4l-.4-2.4-.9-.4-2 1.4L4 17.3l1.4-2-.4-.9-2.4-.4v-4l2.4-.4.4-.9L4 6.7 6.8 4l2 1.4.9-.4.4-2.4h4l.4 2.4.9.4 2-1.4L20 6.7l-1.4 2z"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span data-i18n="nav.engineering">Ingénierie</span>
+      </a>
+    </nav>
+    <div class="lang glass glass--pill" role="group" aria-label="Langue" data-i18n-attr="aria-label:lang.label" data-active="fr">
+      <span class="lang__thumb" aria-hidden="true"></span>
+      <button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR<span class="sr-only"> (français)</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN<span class="sr-only"> (English)</span></button>
     </div>
   </header>
 
-  <main id="main">
-    <section class="page-hero shell" aria-labelledby="page-title">
-      <div class="page-hero-copy reveal">
-        <p class="eyebrow"><span class="eyebrow-dot violet-dot"></span><span data-i18n="creative.eyebrow">01 / LE LABORATOIRE CRÉATIF</span></p>
-        <h1 id="page-title"><span data-i18n="creative.titleLine1">Créer,</span><br><span class="gradient-text-violet" data-i18n="creative.titleLine2">tester, recommencer.</span></h1>
-        <p class="page-lede" data-i18n="creative.description">Cette section rassemble ma chaîne YouTube, une vidéo mise en avant et une playlist Spotify intégrée.</p>
-        <div class="page-hero-meta">
-          <span class="meta-pulse violet-pulse"></span>
-          <strong data-i18n="creative.status">ÉTAPE 2 · DISPONIBLE</strong>
-          <span data-i18n="creative.meta">YOUTUBE + SPOTIFY</span>
+  <main id="main" class="container page" tabindex="-1">
+    <section class="intro panel glass rise" data-tone="creative">
+        <div class="well">
+          <div data-figure="console" aria-label="Illustration interactive : une console de mixage à cinq voies dont les curseurs suivent le pointeur." data-i18n-attr="aria-label:home.creative.figure"></div>
         </div>
-      </div>
-      <div class="creative-hero-art reveal" aria-hidden="true">
-        <div class="creative-hero-halo"></div>
-        <div class="creative-hero-glass"><span class="hero-glass-shine"></span><span class="hero-glass-star">✳</span></div>
-        <div class="floating-label label-one" data-i18n="creative.artLabel1">CRÉER / JOUER / RECOMMENCER</div>
-        <div class="floating-label label-two" data-i18n="creative.artLabel2">JOURNAL CRÉATIF — 001</div>
-      </div>
+        <div class="panel__body">
+          <h1 class="panel__title" data-i18n="creative.title">Créatif</h1>
+          <p class="panel__text" data-i18n="creative.lede">Des vidéos à regarder et une playlist à écouter, tranquillement.</p>
+        </div>
     </section>
 
-    <section class="creative-showcase shell" aria-labelledby="creative-showcase-title">
-      <div class="creative-showcase-heading reveal">
-        <p class="eyebrow"><span class="eyebrow-dot violet-dot"></span><span data-i18n="creative.showcaseEyebrow">VIDÉO · SON · PARTAGE</span></p>
-        <h2 id="creative-showcase-title"><span data-i18n="creative.showcaseTitleStart">Mes espaces</span> <span class="gradient-text-violet" data-i18n="creative.showcaseTitleAccent">créatifs.</span></h2>
-        <p data-i18n="creative.showcaseDescription">Retrouve ici mes contenus vidéo et la playlist que j’ai choisi de partager.</p>
-      </div>
+    <div class="channel glass rise" style="--i:1" data-channel></div>
 
-      <div class="creative-grid">
-        <article class="platform-panel youtube-panel reveal" aria-labelledby="youtube-panel-title">
-          <div class="platform-panel-header">
-            <div class="platform-identity">
-              <span class="platform-mark youtube-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 7.2 17 12l-7.5 4.8V7.2Z" fill="currentColor"/></svg>
-              </span>
-              <div class="platform-heading-copy">
-                <p class="platform-overline" data-i18n="creative.youtubeLabel">CHAÎNE YOUTUBE</p>
-                <h3 id="youtube-panel-title" data-youtube-channel-name data-i18n="creative.channelFallback">Ma chaîne YouTube</h3>
-              </div>
-            </div>
-            <a class="button button-secondary platform-button" data-youtube-channel-link href="#youtube-channel" hidden>
-              <span data-i18n="creative.visitChannel">Voir la chaîne</span><span class="button-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <div class="platform-quick-links">
-            <p data-i18n="creative.youtubeDescription">Vidéos, créations et publications.</p>
-            <a class="text-link" data-youtube-posts-link href="#youtube-posts" hidden>
-              <span data-i18n="creative.viewPosts">Voir les publications</span><span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
-          <section class="featured-video-section" aria-labelledby="featured-video-heading">
-            <div class="featured-video-heading-row">
-              <p class="platform-overline" id="featured-video-heading" data-i18n="creative.featuredLabel">VIDÉO À LA UNE</p>
-              <span class="video-metric-chip" data-i18n="creative.featuredMetric">LA PLUS VISIONNÉE</span>
-            </div>
-
-            <div class="featured-video-shell">
-              <div class="featured-video-empty" data-featured-video-empty aria-live="polite">
-                <span class="video-empty-mark" aria-hidden="true">▶</span>
-                <div>
-                  <h4 data-i18n="creative.videoEmptyTitle">Une vidéo sera bientôt à la une.</h4>
-                  <p data-i18n="creative.videoEmptyDescription">En attendant, retrouve les vidéos et publications directement sur ma chaîne.</p>
-                </div>
-              </div>
-
-              <div class="featured-video-ready" data-featured-video-ready hidden>
-                <div class="video-frame-wrap">
-                  <iframe data-youtube-player title="Lecteur vidéo YouTube" data-i18n-title="creative.videoFrameTitle" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
-                </div>
-                <div class="featured-video-info">
-                  <div class="featured-video-copy">
-                    <h4 data-video-title></h4>
-                    <div class="video-meta-row">
-                      <span data-video-views hidden></span>
-                      <span data-video-date hidden></span>
-                    </div>
-                  </div>
-                  <a class="text-link video-watch-link" data-video-watch-link href="#youtube-video" hidden>
-                    <span data-i18n="creative.videoWatch">Ouvrir sur YouTube</span><span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-        </article>
-
-        <article class="platform-panel spotify-panel reveal" aria-labelledby="spotify-panel-title">
-          <div class="platform-panel-header">
-            <div class="platform-identity">
-              <span class="platform-mark spotify-mark" aria-hidden="true">♫</span>
-              <div class="platform-heading-copy">
-                <p class="platform-overline" data-i18n="creative.spotifyLabel">SPOTIFY · PLAYLIST</p>
-                <h3 id="spotify-panel-title" data-i18n="creative.spotifyTitle">Une bande-son à écouter.</h3>
-              </div>
-            </div>
-          </div>
-          <p class="spotify-description" data-i18n="creative.spotifyDescription">Une playlist intégrée directement depuis Spotify. La lecture reste entièrement entre tes mains.</p>
-
-          <div class="spotify-embed-shell">
-            <iframe data-spotify-frame title="Lecteur de playlist Spotify" data-i18n-title="creative.spotifyFrameTitle" loading="lazy" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            <div class="spotify-fallback" data-spotify-fallback hidden>
-              <span aria-hidden="true">♫</span>
-              <p data-i18n="creative.spotifyFallback">Le lecteur Spotify n’a pas pu être affiché. Tu peux ouvrir la playlist directement.</p>
-            </div>
-          </div>
-
-          <div class="spotify-panel-footer">
-            <span class="spotify-control-note"><span aria-hidden="true">●</span><span data-i18n="creative.spotifyControlNote">Lecture à la demande</span></span>
-            <a class="text-link" data-spotify-open-link href="#spotify-playlist" hidden>
-              <span data-i18n="creative.spotifyOpen">Ouvrir sur Spotify</span><span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="page-note shell reveal">
-      <span class="page-note-line"></span>
-      <p data-i18n="creative.note">Les liens YouTube et Spotify sont modifiables depuis le fichier de configuration. La sélection automatique de la vidéo peut être activée avec une clé API stockée dans les secrets GitHub.</p>
-    </section>
+    <div class="creative-grid">
+      <section aria-labelledby="featured-title">
+        <h2 id="featured-title" class="section-title" data-i18n="creative.featured">Vidéo à la une</h2>
+        <div class="video glass" data-video></div>
+      </section>
+      <section aria-labelledby="playlist-title">
+        <h2 id="playlist-title" class="section-title" data-i18n="creative.playlist">La playlist</h2>
+        <div class="spotify glass" data-spotify></div>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer shell">
-    <a class="footer-brand" href="index.html" data-identity="shortName">YOUR NAME</a>
-    <p data-i18n="footer.madeBy">Imaginé, construit et amélioré au fil du temps.</p>
-    <div class="footer-links"><a href="index.html" data-i18n="nav.home">Accueil</a><a href="engineering.html" data-i18n="nav.engineering">Ingénierie</a></div>
-    <span class="footer-year">© <span data-current-year>2026</span></span>
+  <footer class="site-footer">
+    <ul class="site-footer__links" aria-label="Mes liens" data-i18n-attr="aria-label:footer.links" data-links></ul>
+    <p data-i18n="footer.rights">©</p>
+    <button type="button" class="chip chip--filter" data-motion-toggle data-i18n="motion.pause">Mettre les animations en pause</button>
   </footer>
+  <noscript><p class="noscript">Activez JavaScript pour voir tout le site et changer de langue. / Enable JavaScript to see the whole site and switch language.</p></noscript>
 </body>
 </html>

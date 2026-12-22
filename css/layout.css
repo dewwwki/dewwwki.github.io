@@ -1,0 +1,526 @@
+/* ==========================================================================
+   layout.css
+   The structure of the pages: header, navigation, language switch, the hero
+   (picture, name, introduction), the two big panels, the footer.
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2 * var(--pad), var(--maxw));
+  margin-inline: auto;
+}
+
+/* ---------- Header: three floating capsules ---------- */
+/* The header itself has no blur and no transform, so the fixed navigation inside it stays fixed on phones. */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: max(14px, env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right)) 0 max(var(--pad), env(safe-area-inset-left));
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 46px;
+  padding: 6px 18px 6px 7px;
+  font: 600 1rem/1 var(--font-display);
+  letter-spacing: -0.005em;
+  max-width: 46vw;
+}
+
+.brand__mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 38%),
+    linear-gradient(135deg, var(--violet), var(--cobalt));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.38), 0 4px 12px -4px rgb(var(--violet-rgb) / 0.8);
+}
+
+.brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Navigation: three equal columns and a glass thumb that slides under the current one */
+.nav {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+}
+
+.nav__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 3);
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.07));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 8px 20px -8px rgb(var(--violet-rgb) / 0.7);
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.nav a {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 38px;
+  padding: 0.55em 1.2em;
+  border-radius: var(--r-pill);
+  color: var(--mist);
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--frost);
+}
+
+.nav a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.nav__icon {
+  display: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Language switch: FR | EN */
+.lang {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+}
+
+.lang__thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 8px) / 2);
+  border-radius: var(--r-pill);
+  pointer-events: none;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0.07));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 0 0 1px rgb(255 255 255 / 0.14),
+    0 8px 20px -8px rgb(var(--blue-rgb) / 0.7);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.lang[data-active="en"] .lang__thumb {
+  transform: translateX(100%);
+}
+
+.lang button {
+  position: relative;
+  z-index: 1;
+  min-width: 2.7rem;
+  min-height: 38px;
+  padding: 0.5em 0.9em;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--mist);
+  font: 600 0.8rem/1 var(--font-text);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-out);
+}
+
+.lang button:hover,
+.lang button[aria-pressed="true"] {
+  color: var(--frost);
+}
+
+/* ---------- Page ---------- */
+
+body {
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+
+.page {
+  padding-top: calc(var(--header-h) + clamp(30px, 7vh, 76px));
+  padding-bottom: clamp(36px, 6vw, 72px);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(20px, 3.2vw, 44px);
+  row-gap: 20px;
+  padding-bottom: clamp(26px, 4vw, 44px);
+}
+
+.avatar {
+  --size: clamp(88px, 11vw, 132px);
+
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.avatar__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgb(var(--violet-rgb) / 0.6), rgb(var(--blue-rgb) / 0.6));
+}
+
+.avatar__fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: rgb(255 255 255 / 0.5);
+}
+
+.avatar__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.avatar__img.is-loaded {
+  opacity: 1;
+}
+
+.hero__id {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hero__name {
+  font-size: clamp(2.5rem, 1.5rem + 3.9vw, 4.3rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 0.98;
+  overflow-wrap: anywhere;
+}
+
+.hero__user {
+  color: var(--haze);
+  font-size: 0.98rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.hero__tagline {
+  margin-top: 6px;
+  color: var(--frost);
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.35rem);
+  font-weight: 500;
+  line-height: 1.35;
+  max-width: 34ch;
+}
+
+.hero__intro {
+  color: var(--mist);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  max-width: 52ch;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- The two big panels ---------- */
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+.panel {
+  --plate: #0d0b27;
+  --tone-rgb: var(--violet-rgb);
+
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.3vw, 14px);
+  border-radius: var(--r-xl);
+  transition:
+    opacity var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms),
+    translate var(--dur-slow) var(--ease-out) calc(var(--i, 0) * 90ms),
+    transform var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.panel[data-tone="creative"] {
+  --plate: #0d0b27;
+  --tone-rgb: var(--violet-rgb);
+}
+
+.panel[data-tone="engineering"] {
+  --plate: #08112b;
+  --tone-rgb: var(--blue-rgb);
+}
+
+.panel[data-tone="engineering"] .button {
+  --b1: #2f6df0;
+  --b2: #4d5af0;
+}
+
+.panel[data-tone="creative"] .button {
+  --b1: #7a4df5;
+  --b2: #5b5cf0;
+}
+
+@media (hover: hover) {
+  .panel:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.3),
+      inset 0 -1px 0 rgb(0 0 0 / 0.28),
+      0 34px 60px -26px rgb(var(--tone-rgb) / 0.55),
+      0 2px 8px rgb(0 0 0 / 0.25);
+  }
+}
+
+/* The inset screen that holds a drawing. It is a flat colour on purpose: the drawing's plates are
+   filled with the same colour, so they melt into it. The drawing keeps its 5:4 shape; we only crop
+   its empty top and bottom. */
+.well {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 400 / 246;
+  border-radius: calc(var(--r-xl) - 10px);
+  background: var(--plate);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  cursor: crosshair;
+}
+
+.well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(115% 100% at 50% 38%, transparent 58%, rgb(var(--tone-rgb) / 0.16));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    inset 0 -34px 44px -34px rgb(var(--tone-rgb) / 0.28);
+}
+
+.well > [data-figure] {
+  position: absolute;
+  left: 0;
+  top: calc(-44 / 246 * 100%);
+  width: 100%;
+  /* the drawing's colours: the stroke palette of each figure, tuned to its panel */
+  --hairline-plate: var(--plate);
+  --hairline-stroke: 1.05;
+}
+
+.panel[data-tone="creative"] [data-figure] {
+  --hairline-hi: #f1ebff;
+  --hairline-edge: #ab9ef2;
+  --hairline-mid: #5f54ad;
+  --hairline-lo: #382f72;
+}
+
+.panel[data-tone="engineering"] [data-figure] {
+  --hairline-hi: #eaf3ff;
+  --hairline-edge: #8db4ff;
+  --hairline-mid: #4a65ab;
+  --hairline-lo: #2b3c72;
+}
+
+.panel__body {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding: clamp(16px, 2.2vw, 24px) clamp(8px, 1.3vw, 14px) clamp(8px, 1.3vw, 12px);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-size: 1.4rem;
+  line-height: 1;
+  background: linear-gradient(145deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0.04));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.panel__title {
+  font-size: clamp(1.7rem, 1.25rem + 1.3vw, 2.2rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.panel__text {
+  color: var(--mist);
+  font-size: 1.05rem;
+  max-width: 40ch;
+}
+
+.panel__body .button {
+  margin-top: 6px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  padding: 8px var(--pad) clamp(24px, 4vw, 40px);
+  text-align: center;
+  color: var(--haze);
+  font-size: 0.9rem;
+}
+
+/* ---------- Tablets ---------- */
+
+@media (max-width: 1023px) {
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .hero__intro {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* ---------- Phones: the navigation becomes a bar at the bottom of the screen ---------- */
+
+@media (max-width: 720px) {
+  .brand__name {
+    display: none;
+  }
+
+  .brand {
+    padding: 6px;
+  }
+
+  .nav {
+    position: fixed;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 60;
+    width: min(100% - 24px, 420px);
+    translate: -50% 0;
+    padding: 5px;
+  }
+
+  .nav__thumb {
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    width: calc((100% - 10px) / 3);
+  }
+
+  .nav a {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 54px;
+    padding: 0.5em 0.3em;
+    font-size: 0.74rem;
+  }
+
+  .nav__icon {
+    display: block;
+  }
+
+  html {
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+
+  .page {
+    padding-top: calc(var(--header-h) + 22px);
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+
+  .site-footer {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .hero__name {
+    font-size: clamp(2.1rem, 9.4vw, 2.7rem);
+  }
+
+  .panel__text {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Visitors who asked for less motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .panel:hover {
+    transform: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
